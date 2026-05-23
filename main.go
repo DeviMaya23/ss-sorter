@@ -16,5 +16,13 @@ func main() {
 		log.Fatalf("error: %v", err)
 	}
 
-	fmt.Println(folderPath)
+	successCount, failedFiles := SortFiles(folderPath)
+
+	// Print failed files
+	for _, filename := range failedFiles {
+		fmt.Printf("File %s was unable to be moved.\n", filename)
+	}
+
+	// Print summary
+	fmt.Printf("Tidied up %d screenshot(s)!\n", successCount)
 }
